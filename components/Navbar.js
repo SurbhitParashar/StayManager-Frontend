@@ -1,99 +1,43 @@
-'use client';
+﻿'use client';
 
-import { useRouter, usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
+import Icon from '@/components/ui/Icon';
 
 export default function Navbar() {
-  const router = useRouter();
   const pathname = usePathname();
   const { user, can, logout } = useAuth();
-
   const items = [
-    ...(can('data.write') ? [{ name: 'Reservations', path: '/dashboard' }] : []),
-    { name: 'History', path: '/history' },
-    { name: 'Reports', path: '/reports' },
-    ...(can('users.manage') ? [{ name: 'Users', path: '/users' }] : [])
+    ...(can('data.write') ? [{ name: 'Reservations', path: '/dashboard', icon: 'calendar' }] : []),
+    { name: 'History', path: '/history', icon: 'history' },
+    { name: 'Reports', path: '/reports', icon: 'chart' },
+    ...(can('users.manage') ? [{ name: 'Users', path: '/users', icon: 'users' }] : []),
   ];
-
+  const initials = (user.name || user.email || 'U').split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
   return (
-    <div style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-     
-    }}>
-      {/* LOGO */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <div style={{
-          width: '32px',
-          height: '32px',
-          background: 'linear-gradient(135deg, #6C63FF 0%, #3B82F6 100%)',
-          borderRadius: '8px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}>
-          <svg width="16" height="16" viewBox="0 0 16 16">
-            <rect x="2" y="2" width="5" height="5" rx="1" fill="white"/>
-            <rect x="9" y="2" width="5" height="5" rx="1" fill="white" fillOpacity="0.6"/>
-            <rect x="2" y="9" width="5" height="5" rx="1" fill="white" fillOpacity="0.6"/>
-            <rect x="9" y="9" width="5" height="5" rx="1" fill="white"/>
-          </svg>
-        </div>
-
-        <span style={{
-          fontSize: '15px',
-          fontWeight: '700',
-          color: '#1A1A2E'
-        }}>
-          StayManager
-        </span>
-      </div>
-
-      {/* NAV ITEMS */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <nav style={{ display: 'flex', gap: '4px' }}>
+    <header className="site-header">
+      <div className="header-inner">
+        <Link href={can('data.write') ? '/dashboard' : '/history'} className="brand" aria-label="StayManager home">
+          <span className="brand-mark"><Icon name="building" size={23} /></span>
+          <span className="brand-copy"><strong>StayManager<span>.</span></strong><small>PROPERTY MANAGEMENT</small></span>
+        </Link>
+        <nav className="primary-nav" aria-label="Main navigation">
           {items.map(item => {
-            const active = pathname === item.path;
-
+            const active = pathname === item.path || (item.path === '/history' && pathname.startsWith('/reservations/'));
             return (
-              <span
-                key={item.name}
-                onClick={() => router.push(item.path)}
-                style={{
-                  fontSize: '13px',
-                  fontWeight: active ? '600' : '400',
-                  color: active ? '#6C63FF' : '#6B6860',
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  background: active ? '#EEF0FF' : 'transparent',
-                  cursor: 'pointer',
-                }}
-              >
-                {item.name}
-              </span>
+              <Link key={item.path} href={item.path} className={`nav-link${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined}>
+                <Icon name={item.icon} size={17} /><span>{item.name}</span>
+              </Link>
             );
           })}
         </nav>
-
-        {/* USER AVATAR */}
-        <div style={{
-          width: '32px',
-          height: '32px',
-          borderRadius: '50%',
-          background: 'linear-gradient(135deg, #6C63FF, #3B82F6)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '12px',
-          fontWeight: '700',
-          color: '#fff',
-        }}>
-          {user.role}
+        <div className="header-account">
+          <span className="user-avatar" aria-hidden="true">{initials}</span>
+          <div className="account-copy"><span className="account-email" title={user.email}>{user.email}</span><span className="account-role">{user.role}</span></div>
+          <button type="button" className="sign-out" onClick={logout} aria-label="Sign out" title="Sign out"><Icon name="logout" size={18} /></button>
         </div>
-        <span style={{ fontSize: 12 }}>{user.email}</span>
-        <button onClick={logout}>Sign out</button>
       </div>
-    </div>
+    </header>
   );
 }

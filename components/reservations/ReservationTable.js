@@ -70,15 +70,15 @@ export default function ReservationTable() {
   };
 
   return (
-    <div style={styles.card}>
-      <div style={styles.header}>
+    <div className="surface">
+      <div className="surface-header">
         <div>
           <h2 style={styles.title}>Reservation History</h2>
           <p style={styles.subtitle}>{reservations.length} result{reservations.length === 1 ? '' : 's'}</p>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <button style={styles.secondaryBtn} onClick={() => exportReservationsToExcel(reservations)}>Export Excel</button>
-          {can('data.write') && <button style={styles.primaryBtn} onClick={() => router.push('/dashboard')}>New Reservation</button>}
+        <div className="surface-header-actions">
+          <button className="button button-secondary" onClick={() => exportReservationsToExcel(reservations)}>Export Excel</button>
+          {can('data.write') && <button className="button button-primary" onClick={() => router.push('/dashboard')}>+ New reservation</button>}
         </div>
       </div>
 
@@ -90,7 +90,7 @@ export default function ReservationTable() {
       />
 
       <div style={{ overflowX: 'auto' }}>
-        <table style={styles.table}>
+        <table className="data-table" style={styles.table}>
           <thead>
             <tr>
               <th style={styles.th}>Guest</th>
@@ -115,7 +115,7 @@ export default function ReservationTable() {
                 <td style={styles.td}>{sourceLabels[reservation.source] || reservation.source}</td>
                 <td style={styles.td}>{reservation.arrival_date} to {reservation.departure_date}</td>
                 <td style={styles.td}>${Number(reservation.total_guest_payment || 0).toLocaleString()}</td>
-                <td style={styles.td}>{reservation.status}</td>
+                <td style={styles.td}><span className={`status-badge status-${reservation.status}`}>{reservation.status}</span></td>
                 <td style={styles.td}><span style={styles.notes}>{reservation.notes || 'No notes'}</span></td>
                 <td style={{ ...styles.td, textAlign: 'center' }}>
                   {can('data.write') && <button style={styles.smallBtn} onClick={() => router.push(`/dashboard?reservationId=${reservation.id}`)}>Edit</button>}

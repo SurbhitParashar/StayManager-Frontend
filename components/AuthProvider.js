@@ -59,7 +59,7 @@ export default function AuthProvider({ children }) {
     }
   };
 
-  if (error) return <div role="alert">{error} <button onClick={refresh}>Retry</button></div>;
-  if (!user || denied) return <p role="status">Checking access...</p>;
+  if (error) return <div className="loading-panel" role="alert"><div>{error} <button className="button button-secondary" onClick={refresh}>Retry</button></div></div>;
+  if (!user || denied) return <div className="loading-panel" role="status">Checking access...</div>;
   return <AuthContext.Provider value={{ user, can, logout }}>{children}</AuthContext.Provider>;
 }

@@ -36,11 +36,7 @@ export default function KPISection({ kpis }) {
     ];
 
     return (
-        <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '16px',
-        }}>
+        <div className="kpi-grid">
             {cards.map((card) => (
                 <div
                     key={card.label}

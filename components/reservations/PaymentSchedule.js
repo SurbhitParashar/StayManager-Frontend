@@ -78,7 +78,7 @@ export default function PaymentSchedule({ payments, onChange, arrivalDate, total
         </button>
       )}
       {payments.map((payment, index) => (
-        <div key={index} style={styles.row}>
+        <div key={index} className="payment-row" style={styles.row}>
           <input style={inputStyle} type="number" value={payment.payment_number || ''} onChange={(e) => setPayment(index, 'payment_number', e.target.value)} placeholder="#" />
           <input style={inputStyle} type="date" value={payment.due_date || ''} onChange={(e) => setPayment(index, 'due_date', e.target.value)} />
           <input style={inputStyle} type="number" value={payment.amount_due || ''} onChange={(e) => setPayment(index, 'amount_due', e.target.value)} placeholder="Due" />

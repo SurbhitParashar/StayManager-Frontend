@@ -1,30 +1,22 @@
-'use client';
+﻿'use client';
 
 import { Suspense } from 'react';
+import Link from 'next/link';
 import ReservationForm from '@/components/reservations/ReservationForm';
+import PageHeading from '@/components/ui/PageHeading';
+import Icon from '@/components/ui/Icon';
 
 export const dynamic = 'force-dynamic';
 
 export default function Dashboard() {
-    return (
-        <div style={{
-            fontFamily: "'DM Sans', sans-serif",
-            background: '#F5F3EE',
-            minHeight: '100vh',
-            padding: '36px 32px',
-        }}>
-            <div style={{ marginBottom: '24px' }}>
-                <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#1A1A2E', margin: 0 }}>
-                    Reservations
-                </h1>
-                <p style={{ fontSize: '13px', color: '#9E9C97', margin: '4px 0 0' }}>
-                    Create and manage guest reservations
-                </p>
-            </div>
-
-            <Suspense fallback={<div>Loading...</div>}>
-                <ReservationForm />
-            </Suspense>
-        </div>
-    );
+  return (
+    <div>
+      <PageHeading title="Reservations" description="Every detail in one place. Make your next guest feel at home.">
+        <Link href="/history" className="button button-secondary"><Icon name="history" size={16} /> View history</Link>
+      </PageHeading>
+      <Suspense fallback={<div className="loading-panel" role="status">Loading reservation...</div>}>
+        <ReservationForm />
+      </Suspense>
+    </div>
+  );
 }

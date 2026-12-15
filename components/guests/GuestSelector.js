@@ -109,7 +109,7 @@ export default function GuestSelector({ value, guest, onGuestIdChange, onGuestCh
 
 function GuestFields({ guest, setGuestField }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+    <div className="guest-grid">
       <Field label="First Name"><input style={inputStyle} value={guest.first_name || ''} onChange={(e) => setGuestField('first_name', e.target.value)} /></Field>
       <Field label="Last Name"><input style={inputStyle} value={guest.last_name || ''} onChange={(e) => setGuestField('last_name', e.target.value)} /></Field>
       <Field label="Email"><input style={inputStyle} type="email" value={guest.email || ''} onChange={(e) => setGuestField('email', e.target.value)} /></Field>
@@ -126,10 +126,10 @@ function GuestFields({ guest, setGuestField }) {
 
 function Field({ label, children }) {
   return (
-    <div>
-      <label style={labelStyle}>{label}</label>
+    <label>
+      <span className="field-label">{label}</span>
       {children}
-    </div>
+    </label>
   );
 }
 

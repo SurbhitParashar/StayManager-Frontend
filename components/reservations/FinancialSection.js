@@ -54,7 +54,7 @@ export default function FinancialSection({ value, onChange, numberOfNights }) {
 
   return (
     <section style={{ display: 'grid', gap: '14px' }}>
-      <div style={styles.summaryGrid}>
+      <div className="summary-grid">
         <Summary label="No. of Nights" value={numberOfNights || 0} />
         <Summary label="Rent Per Night" value={`$${rentPerNight.toFixed(2)}`} />
         <Summary label="Paid To VRBO" value={`$${amountPaidToVrbo.toFixed(2)}`} />
@@ -65,10 +65,10 @@ export default function FinancialSection({ value, onChange, numberOfNights }) {
         />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+      <div className="fields-grid">
         {moneyFields.map(([field, label]) => (
-          <div key={field}>
-            <label style={styles.label}>{label}</label>
+          <label key={field}>
+            <span className="field-label">{label}</span>
             <input
               style={{ ...inputStyle, background: field === 'amount_paid_to_vrbo' ? '#F5F4F0' : '#fff' }}
               type="number"
@@ -78,7 +78,7 @@ export default function FinancialSection({ value, onChange, numberOfNights }) {
               onChange={(e) => setField(field, e.target.value)}
               readOnly={field === 'amount_paid_to_vrbo'}
             />
-          </div>
+          </label>
         ))}
       </div>
     </section>

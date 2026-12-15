@@ -6,6 +6,7 @@ import KPISection from './KPISection';
 import RevenueChart from './RevenueChart';
 import PlatformPieChart from './PlatformPieChart';
 import PropertyPerformanceChart from './PropertyPerformanceChart';
+import PageHeading from '@/components/ui/PageHeading';
 import ReservationFilters, {
     cleanReservationFilters,
     emptyReservationFilters,
@@ -103,32 +104,8 @@ export default function ReportsDashboard() {
     }
 
     return (
-        <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '20px',
-            padding: '24px',
-            background: '#F9F9F8',
-            minHeight: '100vh',
-        }}>
-            <div style={{ marginBottom: '4px' }}>
-                <h1 style={{
-                    margin: '0 0 4px',
-                    fontSize: '22px',
-                    fontWeight: '700',
-                    color: '#111827',
-                    letterSpacing: '-0.02em',
-                }}>
-                    Reports & Analytics
-                </h1>
-                <p style={{
-                    margin: 0,
-                    fontSize: '13px',
-                    color: '#9CA3AF',
-                }}>
-                    {loading ? 'Refreshing reservation performance...' : 'Overview of reservation performance'}
-                </p>
-            </div>
+        <div className="reports-layout">
+            <PageHeading title="Reports & analytics" description={loading ? 'Refreshing reservation performance...' : 'A clearer picture of your properties, bookings, and revenue.'} icon="chart" />
 
             <div style={{
                 background: '#fff',
@@ -146,11 +123,7 @@ export default function ReportsDashboard() {
 
             <KPISection kpis={kpis} />
 
-            <div style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: '16px',
-            }}>
+            <div className="charts-grid">
                 <RevenueChart data={revenue} />
                 <PlatformPieChart data={sourceBreakdown} />
             </div>

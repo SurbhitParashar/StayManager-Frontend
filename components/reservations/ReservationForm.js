@@ -7,6 +7,7 @@ import { createReservation, getReservation, updateReservation } from '@/services
 import GuestSelector from '@/components/guests/GuestSelector';
 import FinancialSection from './FinancialSection';
 import PaymentSchedule from './PaymentSchedule';
+import Icon from '@/components/ui/Icon';
 
 const sourceOptions = [
   ['vrbo', 'VRBO'],
@@ -193,16 +194,17 @@ export default function ReservationForm() {
   };
 
   return (
-    <div style={styles.card}>
-      <div style={styles.header}>
+    <div className="surface">
+      <div className="surface-header">
         <div>
-          <h2 style={styles.title}>{reservationId ? 'Edit Reservation' : 'New Reservation'}</h2>
-          <p style={styles.subtitle}>Guest, reservation, financials, and payments</p>
+          <h2>{reservationId ? 'Edit reservation' : 'New reservation'}</h2>
+          <p>A great stay starts with the details.</p>
         </div>
+        <span className="form-badge"><Icon name="calendar" size={13} /> {reservationId ? 'Update booking' : 'Create a booking'}</span>
       </div>
 
-      <div style={styles.body}>
-        <Block title="Guest">
+      <div className="reservation-body">
+        <Block number="01" title="Guest information" description="Add a new guest or find someone who has stayed before.">
           <GuestSelector
             value={guestId}
             guest={guest}
@@ -211,8 +213,8 @@ export default function ReservationForm() {
           />
         </Block>
 
-        <Block title="Reservation">
-          <div style={styles.grid}>
+        <Block number="02" title="Stay details" description="Choose the property, dates, and booking preferences.">
+          <div className="fields-grid">
             <Field label="Property">
               <select style={styles.input} value={reservation.property_id} onChange={(e) => setReservationField('property_id', e.target.value)}>
                 <option value="">Select property</option>
@@ -265,11 +267,11 @@ export default function ReservationForm() {
           </div>
         </Block>
 
-        <Block title="Financials">
+        <Block number="03" title="Financial overview" description="Keep rental charges, fees, and payouts together.">
           <FinancialSection value={financials} onChange={setFinancials} numberOfNights={numberOfNights} />
         </Block>
 
-        <Block title="Payments">
+        <Block number="04" title="Payment schedule" description="Track what is due and what has been paid.">
           <PaymentSchedule
             payments={payments}
             onChange={setPayments}
@@ -279,8 +281,8 @@ export default function ReservationForm() {
           />
         </Block>
 
-        <Block title="Direct Rental, Agreement & Review">
-          <div style={styles.grid}>
+        <Block number="05" title="Agreements & review" description="Keep track of the finishing touches for this stay.">
+          <div className="fields-grid">
             <label style={styles.checkbox}>
               <input
                 type="checkbox"
@@ -322,19 +324,22 @@ export default function ReservationForm() {
           </div>
         </Block>
 
-        <div style={styles.actions}>
-          <button type="button" style={styles.secondaryBtn} onClick={() => router.push('/history')}>Cancel</button>
-          <button type="button" style={styles.primaryBtn} onClick={submit} disabled={saving}>{saving ? 'Saving...' : 'Save Reservation'}</button>
+        <div className="form-actions">
+          <span className="form-actions-note">Review the details before saving your reservation.</span>
+          <div>
+            <button type="button" className="button button-secondary" onClick={() => router.push('/history')}>Cancel</button>
+            <button type="button" className="button button-primary" onClick={submit} disabled={saving}><Icon name="check" size={16} />{saving ? 'Saving...' : 'Save reservation'}</button>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function Block({ title, children }) {
+function Block({ number, title, description, children }) {
   return (
-    <section style={styles.block}>
-      <h3 style={styles.blockTitle}>{title}</h3>
+    <section className="form-section">
+      <div className="form-section-heading"><span className="section-number">{number}</span><div><h3>{title}</h3><p>{description}</p></div></div>
       {children}
     </section>
   );

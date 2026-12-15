@@ -67,13 +67,16 @@ export default function ReservationFilters({
   };
 
   return (
-    <div style={styles.filters}>
+    <div className="filter-grid">
+      <label className="filter-field">Guest
       <input
         style={styles.input}
         placeholder="Search guest"
         value={filters.search}
         onChange={(e) => setFilter('search', e.target.value)}
       />
+      </label>
+      <label className="filter-field">Property
       <select
         style={styles.input}
         value={filters.property_id}
@@ -84,44 +87,52 @@ export default function ReservationFilters({
           <option key={property.property_id} value={property.property_id}>{property.property_name}</option>
         ))}
       </select>
+      </label>
+      <label className="filter-field">Booking source
       <select style={styles.input} value={filters.source} onChange={(e) => setFilter('source', e.target.value)}>
         <option value="">All sources</option>
         {Object.entries(sourceLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select>
+      </label>
       {showStatus && (
-        <select style={styles.input} value={filters.status} onChange={(e) => setFilter('status', e.target.value)}>
+        <label className="filter-field">Status<select style={styles.input} value={filters.status} onChange={(e) => setFilter('status', e.target.value)}>
           <option value="">All statuses</option>
           <option value="inquiry">Inquiry</option>
           <option value="booked">Booked</option>
           <option value="cancelled">Cancelled</option>
           <option value="completed">Completed</option>
-        </select>
+        </select></label>
       )}
-      <input
+      <label className="filter-field">Month<input
         style={styles.input}
         type="month"
         value={filters.month}
         onChange={(e) => setFilter('month', e.target.value)}
       />
-      <input
+      </label>
+      <label className="filter-field">From date<input
         style={styles.input}
         type="date"
         value={filters.start_date}
         onChange={(e) => setFilter('start_date', e.target.value)}
       />
-      <input
+      </label>
+      <label className="filter-field">To date<input
         style={styles.input}
         type="date"
         value={filters.end_date}
         onChange={(e) => setFilter('end_date', e.target.value)}
       />
+      </label>
+      <div className="filter-actions">
       {selectedDays && (
         <span style={styles.dayCount}>{selectedDays} day{selectedDays === 1 ? '' : 's'}</span>
       )}
-      <button style={styles.secondaryBtn} onClick={onApply}>Apply</button>
+      <button className="button button-primary" onClick={onApply}>Apply filters</button>
       {hasActiveFilters && (
-        <button style={styles.secondaryBtn} onClick={onClear}>Clear</button>
+        <button className="button button-secondary" onClick={onClear}>Clear</button>
       )}
+      </div>
     </div>
   );
 }

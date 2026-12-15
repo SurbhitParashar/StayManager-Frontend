@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import API from '@/services/api';
 import { useAuth } from '@/components/AuthProvider';
+import PageHeading from '@/components/ui/PageHeading';
 
 const roles = ['viewer', 'manager', 'admin'];
 const emptyForm = { email: '', password: '', role: 'viewer' };
@@ -58,8 +59,8 @@ export default function UsersPage() {
   }
 
   if (!allowed) return <p>Administrator access required.</p>;
-  return <main style={{ maxWidth: 1000, margin: '32px auto', color: '#111827' }}>
-    <h1>User access</h1>
+  return <div className="users-page">
+    <PageHeading title="User access" description="The right access for everyone on your team." icon="users" />
     <p>Admins manage accounts and delete records. Managers create and edit records. Viewers can read records and reports.</p>
     <p>Changing access ends the account’s existing sessions. At least one active admin is required.</p>
     {message && <p role="status">{message}</p>}
@@ -84,7 +85,7 @@ export default function UsersPage() {
         </tr>)}</tbody>
       </table>
     </section>
-  </main>;
+  </div>;
 }
 
 const card = { padding: 24, marginTop: 20, background: 'white', border: '1px solid #E4E2DC', borderRadius: 12 };
